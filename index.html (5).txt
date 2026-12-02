@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>heib12 — منشئ الجرائد والمجلات الإخبارية (80 لغة)</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2244311957196913" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=Changa:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #e11d48;
+      --accent-soft: rgba(225, 29, 72, 0.14);
+      --border: rgba(255, 255, 255, 0.12);
+      --paper-bg: #ffffff;
+      --paper-text: #111827;
+      --paper-muted: #4b5563;
+      --paper-border: #e5e7eb;
+      --paper-font: 'Cairo', system-ui, sans-serif;
+      --paper-size: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: #0b1120;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    body.reader-mode .studio-sidebar,
+    body.reader-mode .top-studio-bar {
+      display: none !important;
+    }
+
+    body.reader-mode .workspace {
+      grid-template-columns: 1fr;
+    }
+
+    body.reader-mode .paper-stage {
+      padding: 0;
+    }
+
+    body.reader-mode .newspaper-sheet {
+      max-width: 1180px;
+      margin: 0 auto;
+      border-radius: 0;
+      min-height: 100vh;
+    }
+
+    .top-studio-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 22px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .top-studio-bar h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button, .file-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--card);
+      transition: 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:hover, .file-btn:hover {
+      background: #283548;
+      transform: translateY(-1px);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+    }
+
+    button.primary:hover {
+      opacity: 0.92;
+    }
+
+    button.approve-btn {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.4);
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    button.danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      min-height: calc(100vh - 62px);
+    }
+
+    .studio-sidebar {
+      background: #111827;
+      border-inline-end: 1px solid var(--border);
+      padding: 18px;
+      overflow-y: auto;
+      max-height: calc(100vh - 62px);
+    }
+
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+      background: #0b1120;
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      padding: 8px 6px;
+      font-size: 0.78rem;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      justify-content: center;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .box {
+      background: rgba(30, 41, 59, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .box h3 {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      color: #f1f5f9;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 8px;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    input[type="text"], input[type="url"], input[type="password"], input[type="search"], select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    input[type="color"] {
+      width: 46px;
+      height: 36px;
+      padding: 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #1e293b;
+      cursor: pointer;
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .swatch {
+      height: 30px;
+      border-radius: 8px;
+      border: 2px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .editor-toolbar button {
+      padding: 4px 9px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+      background: #1e293b;
+    }
+
+    .rich-editor {
+      min-height: 150px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 12px;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      border-radius: 0 0 10px 10px;
+      color: #f8fafc;
+      line-height: 1.75;
+      font-size: 0.92rem;
+    }
+
+    .rich-editor:focus {
+      outline: 2px solid var(--accent);
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .chip button {
+      padding: 0 5px;
+      border: none;
+      background: transparent;
+      color: #f87171;
+      font-size: 0.9rem;
+    }
+
+    .article-manage-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .article-manage-item strong {
+      display: block;
+      font-size: 0.85rem;
+    }
+
+    .article-manage-item small {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .badge-pending {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      margin-inline-start: 4px;
+    }
+
+    .badge-approved {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      margin-inline-start: 4px;
+    }
+
+    .status-toast {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #4ade80;
+      min-height: 18px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .status-toast.warn {
+      color: #fbbf24;
+    }
+
+    .ad-container {
+      margin: 16px 0;
+      padding: 8px;
+      border-radius: 10px;
+      background: rgba(128, 128, 128, 0.06);
+      border: 1px dashed rgba(128, 128, 128, 0.25);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .ad-label {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--paper-muted);
+      opacity: 0.7;
+      margin-bottom: 4px;
+    }
+
+    .paper-stage {
+      background: #1e293b;
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .newspaper-sheet {
+      background: var(--paper-bg);
+      color: var(--paper-text);
+      font-family: var(--paper-font);
+      font-size: var(--paper-size);
+      border-radius: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .news-topbar {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 7px 24px;
+      font-size: 0.82em;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .news-masthead {
+      padding: 26px 28px 18px;
+      text-align: center;
+      border-bottom: 3px double var(--paper-border);
+    }
+
+    .news-logo-img {
+      max-height: 72px;
+      margin-bottom: 10px;
+      object-fit: contain;
+    }
+
+    .news-title {
+      margin: 0;
+      font-size: 2.5em;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--paper-text);
+      line-height: 1.2;
+    }
+
+    .news-tagline {
+      margin: 8px auto 0;
+      max-width: 680px;
+      color: var(--paper-muted);
+      font-size: 0.96em;
+    }
+
+    .news-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--paper-border);
+      background: rgba(0, 0, 0, 0.025);
+    }
+
+    .news-nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--paper-text);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.9em;
+      font-weight: 700;
+    }
+
+    .news-nav-btn:hover, .news-nav-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      transform: none;
+    }
+
+    .breaking-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 24px;
+      background: rgba(225, 29, 72, 0.07);
+      border-bottom: 1px solid var(--paper-border);
+      font-size: 0.9em;
+    }
+
+    .breaking-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.82em;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding: 26px 28px 36px;
+    }
+
+    .hero-article {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      padding-bottom: 26px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--paper-border);
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .hero-article.no-img {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--paper-border);
+    }
+
+    .cat-pill {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.78em;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: 1.75em;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .hero-excerpt {
+      color: var(--paper-muted);
+      line-height: 1.75;
+      margin: 0 0 12px;
+    }
+
+    .meta-line {
+      font-size: 0.82em;
+      color: var(--paper-muted);
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .article-card {
+      border: 1px solid var(--paper-border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--paper-bg);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+
+    .article-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .article-card img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+    }
+
+    .article-card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .article-card h4 {
+      margin: 0 0 8px;
+      font-size: 1.12em;
+      line-height: 1.45;
+    }
+
+    .article-card p {
+      margin: 0 0 12px;
+      color: var(--paper-muted);
+      font-size: 0.9em;
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .full-reader {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .back-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      margin-bottom: 18px;
+    }
+
+    .full-reader h2 {
+      font-size: 2em;
+      line-height: 1.35;
+      margin: 8px 0 12px;
+    }
+
+    .full-reader-img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin: 16px 0 22px;
+    }
+
+    .full-reader-content {
+      line-height: 1.9;
+      font-size: 1.06em;
+    }
+
+    .full-reader-content blockquote {
+      border-inline-start: 4px solid var(--accent);
+      margin: 16px 0;
+      padding: 10px 18px;
+      background: rgba(0, 0, 0, 0.04);
+      font-style: italic;
+    }
+
+    .news-footer {
+      border-top: 2px solid var(--paper-border);
+      padding: 20px 28px;
+      text-align: center;
+      font-size: 0.85em;
+      color: var(--paper-muted);
+      background: rgba(0, 0, 0, 0.02);
+    }
+
+    .share-url-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .share-url-row input {
+      direction: ltr;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 1024px) {
+      .workspace { grid-template-columns: 1fr; }
+      .studio-sidebar { max-height: none; border-inline-end: none; border-bottom: 1px solid var(--border); }
+      .hero-article { grid-template-columns: 1fr; }
+      .articles-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .articles-grid { grid-template-columns: 1fr; }
+      .news-title { font-size: 1.8em; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-studio-bar">
+    <h1 id="uiStudioTitle">📰 heib12 — منشئ الجرائد ومراجعة المقالات</h1>
+    <div class="top-actions">
+      <button type="button" id="toggleReaderBtn">👁️ معاينة كزائر</button>
+      <button type="button" class="primary" id="generateLinkBtn">🚀 نشر وتوليد رابط</button>
+      <button type="button" id="downloadSiteBtn">⬇️ تحميل نسخة (index.html)</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="studio-sidebar">
+      <div class="tabs-nav">
+        <button type="button" class="tab-btn active" data-tab="tab-article">✍️ مقال جديد</button>
+        <button type="button" class="tab-btn" data-tab="tab-sections">📑 الأقسام</button>
+        <button type="button" class="tab-btn" data-tab="tab-design">🎨 المظهر</button>
+        <button type="button" class="tab-btn" data-tab="tab-identity">🌐 80 لغة ونشر</button>
+      </div>
+
+      <div class="tab-pane active" id="tab-article">
+        <div class="box">
+          <h3 id="articleFormHeading">إرسال مقال للمراجعة</h3>
+          <input type="hidden" id="editingArticleId" value="" />
+
+          <div class="field">
+            <label>عنوان المقال</label>
+            <input type="text" id="artTitle" placeholder="اكتب عنواناً صحفياً جذاباً..." />
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>القسم</label>
+              <select id="artCategory"></select>
+            </div>
+            <div class="field">
+              <label>اسم الكاتب / المحرر</label>
+              <input type="text" id="artAuthor" placeholder="اسم الكاتب" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>صورة المقال الرئيسية (رفع من الجهاز أو رابط)</label>
+            <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px;">
+              <label class="file-btn" for="artImageFile">🖼️ رفع صورة</label>
+              <input type="file" id="artImageFile" accept="image/*" style="display:none;" />
+              <button type="button" class="danger" id="clearArtImgBtn">مسح الصورة</button>
+            </div>
+            <input type="url" id="artImageUrl" placeholder="أو ضع رابط صورة مباشر https://..." />
+          </div>
+
+          <div class="field">
+            <label>مقتطف / ملخص قصير يظهر في الواجهة</label>
+            <input type="text" id="artExcerpt" placeholder="ملخص سريع في سطر أو سطرين..." />
+          </div>
+
+          <div class="field">
+            <label>نص المقال (تنسيق احترافي)</label>
+            <div class="editor-toolbar">
+              <button type="button" data-cmd="bold" title="عريض"><b>B</b></button>
+              <button type="button" data-cmd="italic" title="مائل"><i>I</i></button>
+              <button type="button" data-cmd="underline" title="تسطير"><u>U</u></button>
+              <button type="button" data-cmd="formatBlock" data-val="H3" title="عنوان فرعي">H3</button>
+              <button type="button" data-cmd="formatBlock" data-val="BLOCKQUOTE" title="اقتباس صحفي">❝ اقتباس</button>
+              <button type="button" data-cmd="insertUnorderedList" title="قائمة نقطية">• قائمة</button>
+              <button type="button" data-cmd="justifyRight" title="يمين">يمين</button>
+              <button type="button" data-cmd="justifyCenter" title="وسط">وسط</button>
+            </div>
+            <div id="artContentEditor" class="rich-editor" contenteditable="true"></div>
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="primary" id="saveArticleBtn" style="flex:1;">📩 إرسال المقال للمراجعة</button>
+            <button type="button" id="cancelEditBtn" style="display:none;">إلغاء</button>
+          </div>
+          <div class="status-toast" id="articleStatus"></div>
+        </div>
+
+        <div class="box">
+          <h3>🛡️ دخول المشرف / صاحب الموقع للموافقة</h3>
+          <div id="modLockedBox">
+            <div class="field">
+              <label>رمز المشرف (الافتراضي: heib12)</label>
+              <div style="display:flex; gap:8px;">
+                <input type="password" id="modPassInput" placeholder="أدخل رمز المشرف..." />
+                <button type="button" class="primary" id="unlockModBtn">دخول</button>
+              </div>
+            </div>
+            <div class="status-toast warn" id="modAuthStatus"></div>
+          </div>
+          <div id="modUnlockedBox" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <small style="color:#6ee7b7; font-weight:700;">✅ وضع المشرف مفعل</small>
+              <button type="button" id="lockModBtn">قفل</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>قيد المراجعة (<span id="pendingCount">0</span>)</h3>
+          <div id="pendingArticlesList"></div>
+        </div>
+
+        <div class="box">
+          <h3>المقالات المعتمدة والمنشورة (<span id="articlesCount">0</span>)</h3>
+          <div id="articlesManageList"></div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-sections">
+        <div class="box">
+          <h3>أقسام الجريدة</h3>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="newCategoryInput" placeholder="اسم القسم (مثلاً: تقنية، اقتصاد...)" />
+            <button type="button" class="primary" id="addCategoryBtn">إضافة</button>
+          </div>
+          <div class="chip-list" id="categoriesChipList"></div>
+        </div>
+
+        <div class="box">
+          <h3>إنشاء صفحة مستقلة (مثل: من نحن، سياسة النشر)</h3>
+          <div class="field">
+            <label>عنوان الصفحة</label>
+            <input type="text" id="pageTitleInput" placeholder="مثلاً: هيئة التحرير" />
+          </div>
+          <div class="field">
+            <label>محتوى الصفحة</label>
+            <textarea id="pageBodyInput" rows="4" placeholder="اكتب محتوى الصفحة هنا..."></textarea>
+          </div>
+          <button type="button" class="primary" id="addPageBtn">+ إضافة الصفحة للقائمة</button>
+          <div class="chip-list" id="pagesChipList" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-design">
+        <div class="box">
+          <h3>نوع وحجم الخط في الجريدة</h3>
+          <div class="field">
+            <label>اختر خط الجريدة</label>
+            <select id="fontSelect">
+              <option value="'Cairo', sans-serif">Cairo — خط صحفي عصري واضح</option>
+              <option value="'Amiri', serif">Amiri — خط نسخ كلاسيكي أدبي</option>
+              <option value="'Tajawal', sans-serif">Tajawal — خط حديث أنيق</option>
+              <option value="'IBM Plex Sans Arabic', sans-serif">IBM Plex Arabic — خط تحريري احترافي</option>
+              <option value="'Changa', sans-serif">Changa — خط عناوين عريض ومميز</option>
+              <option value="'Playfair Display', serif">Playfair Display — خط صحف عالمية (إنجليزي)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>حجم الخط الأساسي (<span id="fontSizeVal">16</span>px)</label>
+            <input type="range" id="fontSizeRange" min="14" max="21" value="16" style="width:100%;" />
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>ألوان الجريدة والمظهر</h3>
+          <label>اختر لون الهوية الصحفية:</label>
+          <div class="swatches" id="themeSwatches"></div>
+
+          <div class="row-2" style="margin-top:12px;">
+            <div class="field">
+              <label>اللون الرئيسي المخصص</label>
+              <input type="color" id="accentColorPicker" value="#e11d48" />
+            </div>
+            <div class="field">
+              <label>نمط ورق الجريدة</label>
+              <select id="paperModeSelect">
+                <option value="light">ورق أبيض ناصع</option>
+                <option value="sepia">ورق صحفي دافئ (كريمي)</option>
+                <option value="dark">وضع ليلي داكن</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-identity">
+        <div class="box">
+          <h3>🌐 لغة الجريدة والاتجاه (80 لغة)</h3>
+          <div class="field">
+            <label>ابحث عن لغة من بين 80 لغة</label>
+            <input type="search" id="langSearchInput" placeholder="اكتب اسم اللغة أو الرمز (مثل: English, Türkçe, فارسی)..." />
+          </div>
+          <div class="field">
+            <label>اختر اللغة (<span id="langCountLabel">80</span> لغة)</label>
+            <select id="langSelect80"></select>
+          </div>
+          <div class="status-toast" id="langActiveStatus"></div>
+        </div>
+
+        <div class="box">
+          <h3>بيانات الجريدة الأساسية</h3>
+          <div class="field">
+            <label>اسم الجريدة / المجلة</label>
+            <input type="text" id="paperNameInput" />
+          </div>
+          <div class="field">
+            <label>الشعار الوصفي تحت الاسم</label>
+            <input type="text" id="paperTaglineInput" />
+          </div>
+          <div class="field">
+            <label>شريط الأخبار العاجلة</label>
+            <input type="text" id="breakingNewsInput" />
+          </div>
+          <div class="field">
+            <label>شعار مصوّر للجريدة (اختياري)</label>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <label class="file-btn" for="logoFileInput">🏛️ رفع شعار</label>
+              <input type="file" id="logoFileInput" accept="image/*" style="display:none;" />
+              <button type="button" class="danger" id="clearLogoBtn">إزالة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>نشر ومشاركة المقالات المعتمدة</h3>
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <button type="button" class="primary" id="publishNowBtn" style="flex:1;">🚀 نشر وتوليد الرابط</button>
+            <button type="button" id="nativeShareBtn">📤 مشاركة</button>
+          </div>
+          <div class="share-url-row">
+            <input type="text" id="shareLinkBox" readonly placeholder="اضغط نشر وتوليد الرابط..." />
+            <button type="button" id="copyShareBtn">نسخ</button>
+          </div>
+          <div class="status-toast" id="shareStatus"></div>
+        </div>
+      </div>
+
+      <div class="ad-container">
+        <span class="ad-label ui-ad-label">إعلان</span>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2244311957196913" data-ad-slot="5674999391" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+
+      <div class="ad-container">
+        <span class="ad-label ui-ad-label">إعلان</span>
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2244311957196913" data-ad-slot="5674999391" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </aside>
+
+    <main class="paper-stage">
+      <article class="newspaper-sheet" id="newspaperSheet">
+        <div class="news-topbar">
+          <span id="liveDateText"></span>
+          <span id="liveEditionText">heib12 — الطبعة الرقمية المباشرة</span>
+        </div>
+
+        <header class="news-masthead">
+          <img id="liveLogoImg" class="news-logo-img" alt="Logo" style="display:none;" />
+          <h2 class="news-title" id="livePaperName">heib12</h2>
+          <p class="news-tagline" id="livePaperTagline">منصة إخبارية مستقلة تنقل الخبر والتحليل بمهنية ووضوح</p>
+        </header>
+
+        <nav class="news-nav" id="liveNavBar"></nav>
+
+        <div class="breaking-strip" id="liveBreakingBar">
+          <span class="breaking-badge" id="uiBreakingBadge">عاجل</span>
+          <span id="liveBreakingText">تغطية خاصة: إطلاق النسخة التفاعلية الجديدة لنشر المقالات والتقارير المصورة.</span>
+        </div>
+
+        <div style="padding: 0 28px;">
+          <div class="ad-container">
+            <span class="ad-label ui-ad-label">إعلان</span>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2244311957196913" data-ad-slot="5674999391" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          </div>
+          <div class="ad-container">
+            <span class="ad-label ui-ad-label">إعلان</span>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2244311957196913" data-ad-slot="5674999391" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          </div>
+        </div>
+
+        <div class="news-body" id="liveNewsBody"></div>
+
+        <div style="padding: 0 28px;">
+          <div class="ad-container">
+            <span class="ad-label ui-ad-label">إعلان</span>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2244311957196913" data-ad-slot="5674999391" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          </div>
+          <div class="ad-container">
+            <span class="ad-label ui-ad-label">إعلان</span>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2244311957196913" data-ad-slot="5674999391" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          </div>
+          <div class="ad-container">
+            <span class="ad-label ui-ad-label">إعلان</span>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2244311957196913" data-ad-slot="5674999391" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          </div>
+          <div class="ad-container">
+            <span class="ad-label ui-ad-label">إعلان</span>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2244311957196913" data-ad-slot="5674999391" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          </div>
+          <div class="ad-container">
+            <span class="ad-label ui-ad-label">إعلان</span>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2244311957196913" data-ad-slot="5674999391" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          </div>
+          <div class="ad-container">
+            <span class="ad-label ui-ad-label">إعلان</span>
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2244311957196913" data-ad-slot="5674999391" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          </div>
+        </div>
+
+        <footer class="news-footer" id="liveFooter">جميع الحقوق محفوظة © 2026 heib12</footer>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const OFFICIAL_DOMAIN = "https://xn--mgbb6b4boif.com/";
+    const STORAGE_KEY = "pro_newspaper_studio_heib12_80lang_v2";
+    const MODERATOR_PASSCODE = "heib12";
+    const MAX_SAFE_URL_LEN = 12000;
+
+    const LANGUAGES_80 = [
+      { code: "ar", label: "العربية (Arabic)", dir: "rtl" },
+      { code: "en", label: "English (الإنجليزية)", dir: "ltr" },
+      { code: "fr", label: "Français (الفرنسية)", dir: "ltr" },
+      { code: "es", label: "Español (الإسبانية)", dir: "ltr" },
+      { code: "de", label: "Deutsch (الألمانية)", dir: "ltr" },
+      { code: "tr", label: "Türkçe (التركية)", dir: "ltr" },
+      { code: "fa", label: "فارسی (الفارسية)", dir: "rtl" },
+      { code: "ur", label: "اردو (الأردية)", dir: "rtl" },
+      { code: "he", label: "עברית (العبرية)", dir: "rtl" },
+      { code: "ru", label: "Русский (الروسية)", dir: "ltr" },
+      { code: "zh-CN", label: "简体中文 (الصينية المبسطة)", dir: "ltr" },
+      { code: "zh-TW", label: "繁體中文 (الصينية التقليدية)", dir: "ltr" },
+      { code: "ja", label: "日本語 (اليابانية)", dir: "ltr" },
+      { code: "ko", label: "한국어 (الكورية)", dir: "ltr" },
+      { code: "hi", label: "हिन्दी (الهندية)", dir: "ltr" },
+      { code: "id", label: "Bahasa Indonesia (الإندونيسية)", dir: "ltr" },
+      { code: "it", label: "Italiano (الإيطالية)", dir: "ltr" },
+      { code: "pt", label: "Português (البرتغالية)", dir: "ltr" },
+      { code: "nl", label: "Nederlands (الهولندية)", dir: "ltr" },
+      { code: "sv", label: "Svenska (السويدية)", dir: "ltr" },
+      { code: "no", label: "Norsk (النرويجية)", dir: "ltr" },
+      { code: "da", label: "Dansk (الدنماركية)", dir: "ltr" },
+      { code: "fi", label: "Suomi (الفنلندية)", dir: "ltr" },
+      { code: "pl", label: "Polski (البولندية)", dir: "ltr" },
+      { code: "cs", label: "Čeština (التشيكية)", dir: "ltr" },
+      { code: "el", label: "Ελληνικά (اليونانية)", dir: "ltr" },
+      { code: "ro", label: "Română (الرومانية)", dir: "ltr" },
+      { code: "hu", label: "Magyar (المجرية)", dir: "ltr" },
+      { code: "uk", label: "Українська (الأوكرانية)", dir: "ltr" },
+      { code: "th", label: "ไทย (التايلاندية)", dir: "ltr" },
+      { code: "vi", label: "Tiếng Việt (الفيتنامية)", dir: "ltr" },
+      { code: "ms", label: "Bahasa Melayu (الملايوية)", dir: "ltr" },
+      { code: "sw", label: "Kiswahili (السواحلية)", dir: "ltr" },
+      { code: "bn", label: "বাংলা (البنغالية)", dir: "ltr" },
+      { code: "ta", label: "தமிழ் (التاميلية)", dir: "ltr" },
+      { code: "te", label: "తెలుగు (التيلجو)", dir: "ltr" },
+      { code: "mr", label: "मराठी (الماراثية)", dir: "ltr" },
+      { code: "gu", label: "ગુજરાતી (الكجراتية)", dir: "ltr" },
+      { code: "pa", label: "ਪੰਜਾਬੀ (البنجابية)", dir: "ltr" },
+      { code: "ku", label: "Kurdî (الكردية)", dir: "rtl" },
+      { code: "kk", label: "Қазақ тілі (الكازاخية)", dir: "ltr" },
+      { code: "uz", label: "Oʻzbek (الأوزبكية)", dir: "ltr" },
+      { code: "az", label: "Azərbaycan (الأذربيجانية)", dir: "ltr" },
+      { code: "ka", label: "ქართული (الجورجية)", dir: "ltr" },
+      { code: "hy", label: "Հայերեն (الأرمنية)", dir: "ltr" },
+      { code: "am", label: "አማርኛ (الأمهرية)", dir: "ltr" },
+      { code: "so", label: "Soomaali (الصومالية)", dir: "ltr" },
+      { code: "ha", label: "Hausa (الهوسا)", dir: "ltr" },
+      { code: "yo", label: "Yorùbá (اليوروبا)", dir: "ltr" },
+      { code: "ig", label: "Igbo (الإيبو)", dir: "ltr" },
+      { code: "zu", label: "isiZulu (الزولو)", dir: "ltr" },
+      { code: "af", label: "Afrikaans (الأفريكانية)", dir: "ltr" },
+      { code: "sq", label: "Shqip (الألبانية)", dir: "ltr" },
+      { code: "bg", label: "Български (البلغارية)", dir: "ltr" },
+      { code: "hr", label: "Hrvatski (الكرواتية)", dir: "ltr" },
+      { code: "sr", label: "Српски (الصربية)", dir: "ltr" },
+      { code: "sk", label: "Slovenčina (السلوفاكية)", dir: "ltr" },
+      { code: "sl", label: "Slovenščina (السلوفينية)", dir: "ltr" },
+      { code: "lt", label: "Lietuvių (الليتوانية)", dir: "ltr" },
+      { code: "lv", label: "Latviešu (اللاتفية)", dir: "ltr" },
+      { code: "et", label: "Eesti (الإستونية)", dir: "ltr" },
+      { code: "ga", label: "Gaeilge (الأيرلندية)", dir: "ltr" },
+      { code: "cy", label: "Cymraeg (الويلزية)", dir: "ltr" },
+      { code: "gd", label: "Gàidhlig (الإسكتلندية)", dir: "ltr" },
+      { code: "is", label: "Íslenska (الآيسلندية)", dir: "ltr" },
+      { code: "mt", label: "Malti (المالطية)", dir: "ltr" },
+      { code: "lb", label: "Lëtzebuergesch (اللوكسمبورغية)", dir: "ltr" },
+      { code: "ca", label: "Català (الكتالونية)", dir: "ltr" },
+      { code: "gl", label: "Galego (الجاليكية)", dir: "ltr" },
+      { code: "eu", label: "Euskara (الباسكية)", dir: "ltr" },
+      { code: "ne", label: "नेपाली (النيبالية)", dir: "ltr" },
+      { code: "si", label: "සිංහල (السنهالية)", dir: "ltr" },
+      { code: "km", label: "ខ្មែរ (الخميرية)", dir: "ltr" },
+      { code: "lo", label: "ລາວ (اللاوية)", dir: "ltr" },
+      { code: "my", label: "မြန်မာ (البورمية)", dir: "ltr" },
+      { code: "mn", label: "Монгол (المنغولية)", dir: "ltr" },
+      { code: "mi", label: "Te Reo Māori (الماورية)", dir: "ltr" },
+      { code: "haw", label: "ʻŌlelo Hawaiʻi (الهاوايية)", dir: "ltr" },
+      { code: "tl", label: "Tagalog (التاغالوغية)", dir: "ltr" },
+      { code: "ht", label: "Kreyòl Ayisyen (الهايتية)", dir: "ltr" }
+    ];
+
+    const UI_I18N = {
+      ar: {
+        home: "الرئيسية",
+        breaking: "عاجل",
+        ad: "إعلان",
+        back: "العودة للرئيسية",
+        empty: "لا توجد مقالات معتمدة في هذا القسم بعد.",
+        studioTitle: "📰 heib12 — منشئ الجرائد ومراجعة المقالات",
+        preview: "👁️ معاينة كزائر",
+        genLink: "🚀 نشر وتوليد رابط",
+        download: "⬇️ تحميل نسخة (index.html)",
+        submitBtn: "📩 إرسال المقال للمراجعة"
+      },
+      en: {
+        home: "Home",
+        breaking: "Breaking",
+        ad: "Ad",
+        back: "Back to Home",
+        empty: "No approved articles in this section yet.",
+        studioTitle: "📰 heib12 — Newspaper Builder & Review",
+        preview: "👁️ Visitor Preview",
+        genLink: "🚀 Publish & Link",
+        download: "⬇️ Download (index.html)",
+        submitBtn: "📩 Submit for Review"
+      },
+      fr: {
+        home: "Accueil",
+        breaking: "À la une",
+        ad: "Publicité",
+        back: "Retour à l'accueil",
+        empty: "Aucun article approuvé dans cette rubrique.",
+        studioTitle: "📰 heib12 — Studio Presse & Validation",
+        preview: "👁️ Aperçu lecteur",
+        genLink: "🚀 Publier & Lien",
+        download: "⬇️ Télécharger (index.html)",
+        submitBtn: "📩 Soumettre pour revue"
+      },
+      es: {
+        home: "Inicio",
+        breaking: "Última hora",
+        ad: "Anuncio",
+        back: "Volver al inicio",
+        empty: "Aún no hay artículos aprobados en esta sección.",
+        studioTitle: "📰 heib12 — Estudio de Prensa y Revisión",
+        preview: "👁️ Vista lector",
+        genLink: "🚀 Publicar y Enlace",
+        download: "⬇️ Descargar (index.html)",
+        submitBtn: "📩 Enviar a revisión"
+      },
+      de: {
+        home: "Startseite",
+        breaking: "Eilmeldung",
+        ad: "Anzeige",
+        back: "Zurück zur Startseite",
+        empty: "Noch keine freigegebenen Artikel in diesem Bereich.",
+        studioTitle: "📰 heib12 — Zeitungsstudio & Prüfung",
+        preview: "👁️ Leseransicht",
+        genLink: "🚀 Veröffentlichen & Link",
+        download: "⬇️ Herunterladen (index.html)",
+        submitBtn: "📩 Zur Prüfung senden"
+      },
+      tr: {
+        home: "Ana Sayfa",
+        breaking: "Son Dakika",
+        ad: "Reklam",
+        back: "Ana Sayfaya Dön",
+        empty: "Bu bölümde henüz onaylanmış yazı yok.",
+        studioTitle: "📰 heib12 — Gazete Stüdyosu ve Onay",
+        preview: "👁️ Okuyucu Görünümü",
+        genLink: "🚀 Yayınla ve Bağlantı",
+        download: "⬇️ İndir (index.html)",
+        submitBtn: "📩 İncelemeye Gönder"
+      },
+      fa: {
+        home: "صفحه اصلی",
+        breaking: "فوری",
+        ad: "آگهی",
+        back: "بازگشت به صفحه اصلی",
+        empty: "هنوز مقاله تاییدشده‌ای در این بخش وجود ندارد.",
+        studioTitle: "📰 heib12 — سازنده نشریه و بررسی",
+        preview: "👁️ پیش‌نمایش خواننده",
+        genLink: "🚀 انتشار و لینک",
+        download: "⬇️ دانلود (index.html)",
+        submitBtn: "📩 ارسال برای بررسی"
+      },
+      ru: {
+        home: "Главная",
+        breaking: "Срочно",
+        ad: "Реклама",
+        back: "На главную",
+        empty: "В этом разделе пока нет одобренных статей.",
+        studioTitle: "📰 heib12 — Конструктор газет и проверка",
+        preview: "👁️ Режим читателя",
+        genLink: "🚀 Опубликовать и ссылка",
+        download: "⬇️ Скачать (index.html)",
+        submitBtn: "📩 Отправить на проверку"
+      }
+    };
+
+    function getUiStrings(code) {
+      if (UI_I18N[code]) return UI_I18N[code];
+      const meta = getLangMeta(code);
+      if (meta.dir === "rtl") {
+        return {
+          home: "الرئيسية",
+          breaking: "عاجل",
+          ad: "إعلان",
+          back: "العودة",
+          empty: "لا توجد مقالات معتمدة في هذا القسم بعد.",
+          studioTitle: "📰 heib12 — منشئ الجرائد ومراجعة المقالات",
+          preview: "👁️ معاينة كزائر",
+          genLink: "🚀 نشر وتوليد رابط",
+          download: "⬇️ تحميل نسخة (index.html)",
+          submitBtn: "📩 إرسال المقال للمراجعة"
+        };
+      }
+      return {
+        home: "Home",
+        breaking: "Breaking",
+        ad: "Ad",
+        back: "Back",
+        empty: "No approved articles in this section yet.",
+        studioTitle: "📰 heib12 — Newspaper Builder & Review",
+        preview: "👁️ Visitor Preview",
+        genLink: "🚀 Publish & Link",
+        download: "⬇️ Download (index.html)",
+        submitBtn: "📩 Submit for Review"
+      };
+    }
+
+    const ACCENT_PRESETS = [
+      { name: "أحمر صحفي", color: "#e11d48" },
+      { name: "أزرق رسمي", color: "#1d4ed8" },
+      { name: "أخضر اقتصادي", color: "#047857" },
+      { name: "ذهبي ملكي", color: "#b45309" },
+      { name: "بنفسجي ثقافي", color: "#6d28d9" },
+      { name: "أسود كلاسيكي", color: "#18181b" }
+    ];
+
+    const langSelect80 = document.getElementById("langSelect80");
+    const langSearchInput = document.getElementById("langSearchInput");
+
+    function populateLanguageOptions(filterText = "", selectedCode = "ar") {
+      const q = filterText.trim().toLowerCase();
+      const filtered = LANGUAGES_80.filter(
+        (item) => !q || item.label.toLowerCase().includes(q) || item.code.toLowerCase().includes(q)
+      );
+      langSelect80.innerHTML = "";
+      const listToRender = filtered.length ? filtered : LANGUAGES_80;
+      listToRender.forEach((item) => {
+        const opt = document.createElement("option");
+        opt.value = item.code;
+        opt.textContent = item.label;
+        langSelect80.appendChild(opt);
+      });
+      if (listToRender.some((x) => x.code === selectedCode)) {
+        langSelect80.value = selectedCode;
+      } else {
+        langSelect80.value = listToRender[0].code;
+      }
+      document.getElementById("langCountLabel").textContent = String(listToRender.length);
+    }
+
+    function getLangMeta(code) {
+      return LANGUAGES_80.find((l) => l.code === code) || LANGUAGES_80[0];
+    }
+
+    let state = {
+      lang: "ar",
+      paperName: "heib12",
+      tagline: "منصة إخبارية مستقلة تنقل الخبر والتحليل بمهنية ووضوح",
+      breaking: "تغطية خاصة: إطلاق النسخة التفاعلية الجديدة لنشر المقالات والتقارير المصورة.",
+      logoDataUrl: "",
+      fontFamily: "'Cairo', sans-serif",
+      fontSize: 16,
+      accentColor: "#e11d48",
+      paperMode: "light",
+      categories: ["أخبار عامة", "تقنية", "اقتصاد", "ثقافة", "رياضة"],
+      pages: [
+        { id: "p-about", title: "من نحن", content: "صحيفة رقمية مستقلة تهتم بنقل الأخبار الموثوقة والتحليلات العميقة في مختلف المجالات." }
+      ],
+      articles: [
+        {
+          id: "art-1",
+          status: "approved",
+          title: "التحول الرقمي يعيد تشكيل مستقبل الصحافة وصناعة المحتوى المستقل",
+          category: "تقنية",
+          author: "هيئة التحرير",
+          date: "2 ديسمبر 2026",
+          image: "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1000&q=80",
+          excerpt: "أدوات النشر الحديثة تمنح الصحفيين وصناع المحتوى قدرة غير مسبوقة على إطلاق منصات إخبارية متكاملة خلال دقائق.",
+          content: "<p>يشهد قطاع الإعلام الرقمي تطوراً متسارعاً بفضل تقنيات النشر السريع والتصميم التفاعلي، حيث بات بإمكان كل كاتب أو مؤسسة صغيرة إطلاق جريدة متكاملة الأقسام والصفحات.</p><blockquote>الصحافة الناجحة تجمع بين مصداقية الخبر وجمال العرض وسهولة الوصول للقارئ.</blockquote><p>ويتيح التنسيق المرن للخطوط والألوان والصور تقديم تجربة قراءة مريحة تناسب مختلف الأجهزة.</p>"
+        },
+        {
+          id: "art-2",
+          status: "approved",
+          title: "أسواق الابتكار تشهد نمواً متزايداً في مشاريع المحتوى العربي الرقمي",
+          category: "اقتصاد",
+          author: "قسم الاقتصاد",
+          date: "2 ديسمبر 2026",
+          image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+          excerpt: "تقارير حديثة تؤكد ارتفاع الإقبال على المنصات المتخصصة ذات الهوية التحريرية الواضحة.",
+          content: "<p>تتجه الاستثمارات الرقمية نحو دعم المنصات المتخصصة التي تقدم محتوى تحليلياً رصيناً يواكب اهتمامات القراء في المنطقة والعالم.</p>"
+        },
+        {
+          id: "art-3",
+          status: "approved",
+          title: "كيف تختار الخطوط والألوان المناسبة لهوية جريدتك الإلكترونية؟",
+          category: "ثقافة",
+          author: "محرر التصميم",
+          date: "2 ديسمبر 2026",
+          image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80",
+          excerpt: "دليل عملي لاختيار خطوط القراءة المريحة وتنسيق العناوين والصور داخل المقالات.",
+          content: "<p>اختيار الخط المناسب وحجم الحروف المتوازن يرفع من مدة بقاء القارئ داخل المقال ويعزز احترافية الصحيفة.</p>"
+        }
+      ]
+    };
+
+    let currentView = { type: "all", value: "" };
+    let tempArticleImageData = "";
+    let isModerator = false;
+
+    function getApprovedArticles() {
+      return state.articles.filter((a) => (a.status || "approved") === "approved");
+    }
+
+    function getPendingArticles() {
+      return state.articles.filter((a) => a.status === "pending");
+    }
+
+    function toBase64Url(bytes) {
+      let bin = "";
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function fromBase64Url(token) {
+      const b64 = token.replace(/-/g, "+").replace(/_/g, "/");
+      const pad = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+      const bin = atob(pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function encodePayload(obj) {
+      const rawBytes = new TextEncoder().encode(JSON.stringify(obj));
+      if (typeof CompressionStream !== "undefined") {
+        try {
+          const cs = new CompressionStream("deflate-raw");
+          const writer = cs.writable.getWriter();
+          writer.write(rawBytes);
+          writer.close();
+          const compBuf = await new Response(cs.readable).arrayBuffer();
+          return "z1." + toBase64Url(new Uint8Array(compBuf));
+        } catch (err) {}
+      }
+      return "r1." + toBase64Url(rawBytes);
+    }
+
+    async function decodePayload(token) {
+      if (token.startsWith("z1.") && typeof DecompressionStream !== "undefined") {
+        const compBytes = fromBase64Url(token.slice(3));
+        const ds = new DecompressionStream("deflate-raw");
+        const writer = ds.writable.getWriter();
+        writer.write(compBytes);
+        writer.close();
+        const decBuf = await new Response(ds.readable).arrayBuffer();
+        return JSON.parse(new TextDecoder().decode(decBuf));
+      }
+      const rawBytes = token.startsWith("r1.") ? fromBase64Url(token.slice(3)) : fromBase64Url(token);
+      return JSON.parse(new TextDecoder().decode(rawBytes));
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".editor-toolbar button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cmd = btn.dataset.cmd;
+        const val = btn.dataset.val || null;
+        document.getElementById("artContentEditor").focus();
+        document.execCommand(cmd, false, val);
+      });
+    });
+
+    const swatchesBox = document.getElementById("themeSwatches");
+    ACCENT_PRESETS.forEach((p) => {
+      const s = document.createElement("button");
+      s.type = "button";
+      s.className = "swatch";
+      s.title = p.name;
+      s.style.background = p.color;
+      s.addEventListener("click", () => {
+        state.accentColor = p.color;
+        document.getElementById("accentColorPicker").value = p.color;
+        saveAndRender();
+      });
+      swatchesBox.appendChild(s);
+    });
+
+    function compressImage(file, maxW, maxH, cb) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          let w = img.naturalWidth;
+          let h = img.naturalHeight;
+          if (w > maxW || h > maxH) {
+            const ratio = Math.min(maxW / w, maxH / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+          cb(canvas.toDataURL("image/jpeg", 0.72));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById("artImageFile").addEventListener("change", (e) => {
+      if (e.target.files[0]) {
+        compressImage(e.target.files[0], 720, 450, (dataUrl) => {
+          tempArticleImageData = dataUrl;
+          document.getElementById("artImageUrl").value = "";
+          document.getElementById("articleStatus").className = "status-toast";
+          document.getElementById("articleStatus").textContent = "✅ تم إرفاق صورة المقال بنجاح.";
+        });
+      }
+    });
+
+    document.getElementById("clearArtImgBtn").addEventListener("click", () => {
+      tempArticleImageData = "";
+      document.getElementById("artImageUrl").value = "";
+      document.getElementById("artImageFile").value = "";
+    });
+
+    document.getElementById("logoFileInput").addEventListener("change", (e) => {
+      if (e.target.files[0]) {
+        compressImage(e.target.files[0], 320, 110, (dataUrl) => {
+          state.logoDataUrl = dataUrl;
+          saveAndRender();
+        });
+      }
+    });
+
+    document.getElementById("clearLogoBtn").addEventListener("click", () => {
+      state.logoDataUrl = "";
+      saveAndRender();
+    });
+
+    document.getElementById("unlockModBtn").addEventListener("click", () => {
+      const pass = document.getElementById("modPassInput").value.trim();
+      const st = document.getElementById("modAuthStatus");
+      if (pass === MODERATOR_PASSCODE) {
+        isModerator = true;
+        document.getElementById("modPassInput").value = "";
+        st.textContent = "";
+        renderAll();
+      } else {
+        st.textContent = "⚠️ رمز المشرف غير صحيح.";
+      }
+    });
+
+    document.getElementById("lockModBtn").addEventListener("click", () => {
+      isModerator = false;
+      renderAll();
+    });
+
+    function setArticleStatus(id, nextStatus) {
+      if (!isModerator) {
+        document.getElementById("articleStatus").className = "status-toast warn";
+        document.getElementById("articleStatus").textContent = "⚠️ يجب تسجيل دخول المشرف للموافقة أو التغيير.";
+        return;
+      }
+      const idx = state.articles.findIndex((a) => a.id === id);
+      if (idx !== -1) {
+        state.articles[idx].status = nextStatus;
+        currentView = { type: "all", value: "" };
+        saveAndRender();
+        document.getElementById("articleStatus").className = "status-toast";
+        document.getElementById("articleStatus").textContent =
+          nextStatus === "approved" ? "✅ تم اعتماد المقال ونشره في الجريدة." : "⏸️ أُعيد المقال إلى قائمة المراجعة.";
+      }
+    }
+
+    document.getElementById("saveArticleBtn").addEventListener("click", () => {
+      const title = document.getElementById("artTitle").value.trim();
+      if (!title) {
+        document.getElementById("articleStatus").className = "status-toast warn";
+        document.getElementById("articleStatus").textContent = "⚠️ يرجى كتابة عنوان المقال أولاً.";
+        return;
+      }
+      const category = document.getElementById("artCategory").value || state.categories[0] || "عام";
+      const author = document.getElementById("artAuthor").value.trim() || "كاتب زائر";
+      const excerpt = document.getElementById("artExcerpt").value.trim();
+      const content = document.getElementById("artContentEditor").innerHTML.trim() || `<p>${excerpt}</p>`;
+      const urlImg = document.getElementById("artImageUrl").value.trim();
+      const finalImg = tempArticleImageData || urlImg;
+      const editId = document.getElementById("editingArticleId").value;
+
+      if (editId) {
+        const idx = state.articles.findIndex((a) => a.id === editId);
+        if (idx !== -1) {
+          state.articles[idx] = {
+            ...state.articles[idx],
+            title: title,
+            category: category,
+            author: author,
+            excerpt: excerpt,
+            content: content,
+            image: finalImg || state.articles[idx].image
+          };
+        }
+        document.getElementById("articleStatus").className = "status-toast";
+        document.getElementById("articleStatus").textContent = "✅ تم تحديث المقال.";
+      } else {
+        const initialStatus = isModerator ? "approved" : "pending";
+        state.articles.unshift({
+          id: "art-" + Date.now(),
+          status: initialStatus,
+          title: title,
+          category: category,
+          author: author,
+          date: new Date().toLocaleDateString(state.lang || "ar", {
+            year: "numeric", month: "long", day: "numeric"
+          }),
+          image: finalImg,
+          excerpt: excerpt,
+          content: content
+        });
+        document.getElementById("articleStatus").className = "status-toast";
+        document.getElementById("articleStatus").textContent =
+          initialStatus === "approved"
+            ? "✅ تم اعتماد ونشر المقال مباشرة (وضع المشرف)."
+            : "📩 تم إرسال المقال للمراجعة؛ لن يظهر في الجريدة حتى يوافق عليه المشرف.";
+      }
+
+      resetArticleForm();
+      saveAndRender();
+    });
+
+    function resetArticleForm() {
+      document.getElementById("editingArticleId").value = "";
+      document.getElementById("articleFormHeading").textContent = "إرسال مقال للمراجعة";
+      document.getElementById("saveArticleBtn").textContent = getUiStrings(state.lang).submitBtn;
+      document.getElementById("cancelEditBtn").style.display = "none";
+      document.getElementById("artTitle").value = "";
+      document.getElementById("artAuthor").value = "";
+      document.getElementById("artExcerpt").value = "";
+      document.getElementById("artImageUrl").value = "";
+      document.getElementById("artContentEditor").innerHTML = "";
+      tempArticleImageData = "";
+    }
+
+    document.getElementById("cancelEditBtn").addEventListener("click", resetArticleForm);
+
+    function editArticle(id) {
+      if (!isModerator) {
+        document.getElementById("articleStatus").className = "status-toast warn";
+        document.getElementById("articleStatus").textContent = "⚠️ سجل دخول المشرف لتعديل المقالات.";
+        return;
+      }
+      const art = state.articles.find((a) => a.id === id);
+      if (!art) return;
+      document.getElementById("editingArticleId").value = art.id;
+      document.getElementById("articleFormHeading").textContent = "تعديل المقال";
+      document.getElementById("saveArticleBtn").textContent = "💾 حفظ التعديلات";
+      document.getElementById("cancelEditBtn").style.display = "inline-flex";
+      document.getElementById("artTitle").value = art.title;
+      document.getElementById("artCategory").value = art.category;
+      document.getElementById("artAuthor").value = art.author;
+      document.getElementById("artExcerpt").value = art.excerpt;
+      document.getElementById("artContentEditor").innerHTML = art.content;
+      tempArticleImageData = art.image || "";
+      document.querySelector('[data-tab="tab-article"]').click();
+    }
+
+    function deleteArticle(id) {
+      if (!isModerator) {
+        document.getElementById("articleStatus").className = "status-toast warn";
+        document.getElementById("articleStatus").textContent = "⚠️ سجل دخول المشرف لحذف المقالات.";
+        return;
+      }
+      state.articles = state.articles.filter((a) => a.id !== id);
+      if (currentView.type === "article" && currentView.value === id) {
+        currentView = { type: "all", value: "" };
+      }
+      saveAndRender();
+    }
+
+    document.getElementById("addCategoryBtn").addEventListener("click", () => {
+      const val = document.getElementById("newCategoryInput").value.trim();
+      if (val && !state.categories.includes(val)) {
+        state.categories.push(val);
+        document.getElementById("newCategoryInput").value = "";
+        saveAndRender();
+      }
+    });
+
+    document.getElementById("addPageBtn").addEventListener("click", () => {
+      const title = document.getElementById("pageTitleInput").value.trim();
+      const content = document.getElementById("pageBodyInput").value.trim();
+      if (!title) return;
+      state.pages.push({ id: "page-" + Date.now(), title: title, content: content });
+      document.getElementById("pageTitleInput").value = "";
+      document.getElementById("pageBodyInput").value = "";
+      saveAndRender();
+    });
+
+    document.getElementById("paperNameInput").addEventListener("input", (e) => { state.paperName = e.target.value; saveAndRender(); });
+    document.getElementById("paperTaglineInput").addEventListener("input", (e) => { state.tagline = e.target.value; saveAndRender(); });
+    document.getElementById("breakingNewsInput").addEventListener("input", (e) => { state.breaking = e.target.value; saveAndRender(); });
+    document.getElementById("fontSelect").addEventListener("change", (e) => { state.fontFamily = e.target.value; saveAndRender(); });
+    document.getElementById("fontSizeRange").addEventListener("input", (e) => {
+      state.fontSize = Number(e.target.value);
+      document.getElementById("fontSizeVal").textContent = state.fontSize;
+      saveAndRender();
+    });
+    document.getElementById("accentColorPicker").addEventListener("input", (e) => { state.accentColor = e.target.value; saveAndRender(); });
+    document.getElementById("paperModeSelect").addEventListener("change", (e) => { state.paperMode = e.target.value; saveAndRender(); });
+
+    langSearchInput.addEventListener("input", (e) => {
+      populateLanguageOptions(e.target.value, state.lang);
+    });
+
+    langSelect80.addEventListener("change", (e) => {
+      state.lang = e.target.value;
+      const meta = getLangMeta(state.lang);
+      document.documentElement.lang = meta.code;
+      document.documentElement.dir = meta.dir;
+      saveAndRender();
+    });
+
+    function applyThemeStyles() {
+      const meta = getLangMeta(state.lang);
+      document.documentElement.lang = meta.code;
+      document.documentElement.dir = meta.dir;
+      document.documentElement.style.setProperty("--accent", state.accentColor);
+      document.documentElement.style.setProperty("--paper-font", state.fontFamily);
+      document.documentElement.style.setProperty("--paper-size", state.fontSize + "px");
+
+      if (state.paperMode === "dark") {
+        document.documentElement.style.setProperty("--paper-bg", "#0f172a");
+        document.documentElement.style.setProperty("--paper-text", "#f8fafc");
+        document.documentElement.style.setProperty("--paper-muted", "#94a3b8");
+        document.documentElement.style.setProperty("--paper-border", "rgba(255,255,255,0.12)");
+      } else if (state.paperMode === "sepia") {
+        document.documentElement.style.setProperty("--paper-bg", "#fbf7ef");
+        document.documentElement.style.setProperty("--paper-text", "#1c1917");
+        document.documentElement.style.setProperty("--paper-muted", "#57534e");
+        document.documentElement.style.setProperty("--paper-border", "#e7dec8");
+      } else {
+        document.documentElement.style.setProperty("--paper-bg", "#ffffff");
+        document.documentElement.style.setProperty("--paper-text", "#111827");
+        document.documentElement.style.setProperty("--paper-muted", "#4b5563");
+        document.documentElement.style.setProperty("--paper-border", "#e5e7eb");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      applyThemeStyles();
+      const langMeta = getLangMeta(state.lang);
+      const ui = getUiStrings(langMeta.code);
+
+      document.getElementById("uiStudioTitle").textContent = ui.studioTitle;
+      document.getElementById("toggleReaderBtn").textContent = ui.preview;
+      document.getElementById("generateLinkBtn").textContent = ui.genLink;
+      document.getElementById("downloadSiteBtn").textContent = ui.download;
+      if (!document.getElementById("editingArticleId").value) {
+        document.getElementById("saveArticleBtn").textContent = ui.submitBtn;
+      }
+      document.getElementById("uiBreakingBadge").textContent = ui.breaking;
+      document.querySelectorAll(".ui-ad-label").forEach((el) => { el.textContent = ui.ad; });
+
+      document.getElementById("langActiveStatus").className = "status-toast";
+      document.getElementById("langActiveStatus").textContent =
+        `✅ اللغة النشطة: ${langMeta.label} (${langMeta.dir.toUpperCase()})`;
+
+      document.getElementById("modLockedBox").style.display = isModerator ? "none" : "block";
+      document.getElementById("modUnlockedBox").style.display = isModerator ? "block" : "none";
+
+      document.getElementById("paperNameInput").value = state.paperName;
+      document.getElementById("paperTaglineInput").value = state.tagline;
+      document.getElementById("breakingNewsInput").value = state.breaking;
+      document.getElementById("fontSelect").value = state.fontFamily;
+      document.getElementById("fontSizeRange").value = state.fontSize;
+      document.getElementById("fontSizeVal").textContent = state.fontSize;
+      document.getElementById("accentColorPicker").value = state.accentColor;
+      document.getElementById("paperModeSelect").value = state.paperMode;
+      langSelect80.value = langMeta.code;
+
+      const catSelect = document.getElementById("artCategory");
+      const prevCat = catSelect.value;
+      catSelect.innerHTML = "";
+      state.categories.forEach((c) => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        catSelect.appendChild(opt);
+      });
+      if (state.categories.includes(prevCat)) catSelect.value = prevCat;
+
+      const catChips = document.getElementById("categoriesChipList");
+      catChips.innerHTML = "";
+      state.categories.forEach((c) => {
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        chip.innerHTML = `${escapeHtml(c)} <button type="button">×</button>`;
+        chip.querySelector("button").onclick = () => {
+          state.categories = state.categories.filter((x) => x !== c);
+          saveAndRender();
+        };
+        catChips.appendChild(chip);
+      });
+
+      const pageChips = document.getElementById("pagesChipList");
+      pageChips.innerHTML = "";
+      state.pages.forEach((p) => {
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        chip.innerHTML = `${escapeHtml(p.title)} <button type="button">×</button>`;
+        chip.querySelector("button").onclick = () => {
+          state.pages = state.pages.filter((x) => x.id !== p.id);
+          saveAndRender();
+        };
+        pageChips.appendChild(chip);
+      });
+
+      const pending = getPendingArticles();
+      document.getElementById("pendingCount").textContent = pending.length;
+      const pendingList = document.getElementById("pendingArticlesList");
+      pendingList.innerHTML = pending.length
+        ? ""
+        : `<small style="color:var(--muted);">لا توجد مقالات بانتظار الموافقة حالياً.</small>`;
+
+      pending.forEach((art) => {
+        const row = document.createElement("div");
+        row.className = "article-manage-item";
+        const actionsHtml = isModerator
+          ? `<button type="button" class="approve-btn ok-btn">موافقة</button>
+             <button type="button" class="danger del-btn">رفض</button>`
+          : `<small style="color:#fcd34d;">بانتظار المشرف</small>`;
+        row.innerHTML = `
+          <div>
+            <strong>${escapeHtml(art.title)} <span class="badge-pending">معلق</span></strong>
+            <small>${escapeHtml(art.category)} • ${escapeHtml(art.author)} • ${escapeHtml(art.date)}</small>
+          </div>
+          <div style="display:flex; gap:5px;">${actionsHtml}</div>
+        `;
+        if (isModerator) {
+          row.querySelector(".ok-btn").onclick = () => setArticleStatus(art.id, "approved");
+          row.querySelector(".del-btn").onclick = () => deleteArticle(art.id);
+        }
+        pendingList.appendChild(row);
+      });
+
+      const approved = getApprovedArticles();
+      document.getElementById("articlesCount").textContent = approved.length;
+      const manageList = document.getElementById("articlesManageList");
+      manageList.innerHTML = "";
+      approved.forEach((art) => {
+        const row = document.createElement("div");
+        row.className = "article-manage-item";
+        const modButtons = isModerator
+          ? `<button type="button" class="unpub-btn">تعليق</button>
+             <button type="button" class="edit-btn">تعديل</button>
+             <button type="button" class="danger del-btn">حذف</button>`
+          : `<small style="color:#6ee7b7;">منشور</small>`;
+        row.innerHTML = `
+          <div>
+            <strong>${escapeHtml(art.title)} <span class="badge-approved">منشور</span></strong>
+            <small>${escapeHtml(art.category)} • ${escapeHtml(art.date)}</small>
+          </div>
+          <div style="display:flex; gap:5px;">${modButtons}</div>
+        `;
+        if (isModerator) {
+          row.querySelector(".unpub-btn").onclick = () => setArticleStatus(art.id, "pending");
+          row.querySelector(".edit-btn").onclick = () => editArticle(art.id);
+          row.querySelector(".del-btn").onclick = () => deleteArticle(art.id);
+        }
+        manageList.appendChild(row);
+      });
+
+      let formattedDate = "";
+      try {
+        formattedDate = new Date().toLocaleDateString(langMeta.code, {
+          weekday: "long", year: "numeric", month: "long", day: "numeric"
+        });
+      } catch (err) {
+        formattedDate = new Date().toLocaleDateString("en-US", {
+          weekday: "long", year: "numeric", month: "long", day: "numeric"
+        });
+      }
+      document.getElementById("liveDateText").textContent = formattedDate;
+      document.getElementById("liveEditionText").textContent = `heib12 • ${langMeta.label}`;
+      document.getElementById("livePaperName").textContent = state.paperName || "heib12";
+      document.getElementById("livePaperTagline").textContent = state.tagline;
+
+      const logoImg = document.getElementById("liveLogoImg");
+      if (state.logoDataUrl) {
+        logoImg.src = state.logoDataUrl;
+        logoImg.style.display = "inline-block";
+      } else {
+        logoImg.style.display = "none";
+      }
+
+      const breakingBar = document.getElementById("liveBreakingBar");
+      if (state.breaking.trim()) {
+        breakingBar.style.display = "flex";
+        document.getElementById("liveBreakingText").textContent = state.breaking;
+      } else {
+        breakingBar.style.display = "none";
+      }
+
+      const navBar = document.getElementById("liveNavBar");
+      navBar.innerHTML = "";
+      const homeBtn = document.createElement("button");
+      homeBtn.type = "button";
+      homeBtn.className = "news-nav-btn" + (currentView.type === "all" ? " active" : "");
+      homeBtn.textContent = ui.home;
+      homeBtn.onclick = () => { currentView = { type: "all", value: "" }; renderAll(); };
+      navBar.appendChild(homeBtn);
+
+      state.categories.forEach((cat) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "news-nav-btn" + (currentView.type === "category" && currentView.value === cat ? " active" : "");
+        b.textContent = cat;
+        b.onclick = () => { currentView = { type: "category", value: cat }; renderAll(); };
+        navBar.appendChild(b);
+      });
+
+      state.pages.forEach((pg) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "news-nav-btn" + (currentView.type === "page" && currentView.value === pg.id ? " active" : "");
+        b.textContent = pg.title;
+        b.onclick = () => { currentView = { type: "page", value: pg.id }; renderAll(); };
+        navBar.appendChild(b);
+      });
+
+      const bodyEl = document.getElementById("liveNewsBody");
+      bodyEl.innerHTML = "";
+
+      if (currentView.type === "article") {
+        const art = approved.find((a) => a.id === currentView.value);
+        if (art) {
+          bodyEl.innerHTML = `
+            <div class="full-reader">
+              <button type="button" class="back-btn" id="backToHomeBtn">← ${ui.back}</button>
+              <div><span class="cat-pill">${escapeHtml(art.category)}</span></div>
+              <h2>${escapeHtml(art.title)}</h2>
+              <div class="meta-line"><strong>${escapeHtml(art.author)}</strong> • ${escapeHtml(art.date)}</div>
+              ${art.image ? `<img class="full-reader-img" src="${art.image}" alt="${escapeHtml(art.title)}" />` : ""}
+              <div class="full-reader-content">${art.content}</div>
+            </div>
+          `;
+          document.getElementById("backToHomeBtn").onclick = () => { currentView = { type: "all", value: "" }; renderAll(); };
+        }
+      } else if (currentView.type === "page") {
+        const pg = state.pages.find((p) => p.id === currentView.value);
+        if (pg) {
+          bodyEl.innerHTML = `
+            <div class="full-reader">
+              <button type="button" class="back-btn" id="backToHomeBtn">← ${ui.back}</button>
+              <h2>${escapeHtml(pg.title)}</h2>
+              <div class="full-reader-content" style="white-space:pre-line;">${escapeHtml(pg.content)}</div>
+            </div>
+          `;
+          document.getElementById("backToHomeBtn").onclick = () => { currentView = { type: "all", value: "" }; renderAll(); };
+        }
+      } else {
+        const list = currentView.type === "category"
+          ? approved.filter((a) => a.category === currentView.value)
+          : approved;
+
+        if (!list.length) {
+          bodyEl.innerHTML = `<p style="text-align:center; color:var(--paper-muted); padding:40px 0;">${ui.empty}</p>`;
+        } else {
+          const [lead, ...rest] = list;
+          const heroDiv = document.createElement("div");
+          heroDiv.className = "hero-article" + (lead.image ? "" : " no-img");
+          heroDiv.innerHTML = `
+            <div>
+              <span class="cat-pill">${escapeHtml(lead.category)}</span>
+              <h3 class="hero-title">${escapeHtml(lead.title)}</h3>
+              <p class="hero-excerpt">${escapeHtml(lead.excerpt)}</p>
+              <div class="meta-line">${escapeHtml(lead.author)} • ${escapeHtml(lead.date)}</div>
+            </div>
+            ${lead.image ? `<img class="hero-img" src="${lead.image}" alt="${escapeHtml(lead.title)}" />` : ""}
+          `;
+          heroDiv.onclick = () => { currentView = { type: "article", value: lead.id }; renderAll(); };
+          bodyEl.appendChild(heroDiv);
+
+          if (rest.length) {
+            const grid = document.createElement("div");
+            grid.className = "articles-grid";
+            rest.forEach((art) => {
+              const card = document.createElement("div");
+              card.className = "article-card";
+              card.innerHTML = `
+                ${art.image ? `<img src="${art.image}" alt="${escapeHtml(art.title)}" />` : ""}
+                <div class="article-card-body">
+                  <div><span class="cat-pill">${escapeHtml(art.category)}</span></div>
+                  <h4>${escapeHtml(art.title)}</h4>
+                  <p>${escapeHtml(art.excerpt)}</p>
+                  <div class="meta-line">${escapeHtml(art.author)} • ${escapeHtml(art.date)}</div>
+                </div>
+              `;
+              card.onclick = () => { currentView = { type: "article", value: art.id }; renderAll(); };
+              grid.appendChild(card);
+            });
+            bodyEl.appendChild(grid);
+          }
+        }
+      }
+
+      document.getElementById("liveFooter").textContent = `جميع الحقوق محفوظة © 2026 ${state.paperName || "heib12"}`;
+    }
+
+    function saveAndRender() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
+      renderAll();
+    }
+
+    document.getElementById("toggleReaderBtn").addEventListener("click", () => {
+      document.body.classList.toggle("reader-mode");
+    });
+
+    document.getElementById("downloadSiteBtn").addEventListener("click", () => {
+      const langMeta = getLangMeta(state.lang);
+      const ui = getUiStrings(langMeta.code);
+      const approvedOnlyState = { ...state, articles: getApprovedArticles() };
+      const exportedData = JSON.stringify(approvedOnlyState).replace(/<\/script>/gi, "<\\/script>");
+      const sheetClone = document.getElementById("newspaperSheet").cloneNode(true);
+      sheetClone.querySelectorAll("ins.adsbygoogle").forEach((ins) => {
+        ins.removeAttribute("data-adsbygoogle-status");
+        ins.removeAttribute("data-ad-status");
+        ins.innerHTML = "";
+      });
+      const standaloneHtml = `<!DOCTYPE html>
+<html lang="${langMeta.code}" dir="${langMeta.dir}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(state.paperName || "heib12")}</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2244311957196913" crossorigin="anonymous"><\/script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Changa:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Playfair+Display:wght@700;800&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    ${document.querySelector("style").innerHTML}
+  </style>
+</head>
+<body class="reader-mode">
+  <div class="workspace">
+    <main class="paper-stage">
+      ${sheetClone.outerHTML}
+    </main>
+  </div>
+  <script>
+    const STATE = ${exportedData};
+    const UI = ${JSON.stringify(ui)};
+    let view = { type: "all", value: "" };
+    function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+    function adUnitHtml(){
+      return '<div class="ad-container"><span class="ad-label">' + esc(UI.ad) + '</span><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2244311957196913" data-ad-slot="5674999391" data-ad-format="auto" data-full-width-responsive="true"></ins></div>';
+    }
+    function pushAds(){
+      document.querySelectorAll("ins.adsbygoogle").forEach((ins) => {
+        if (!ins.getAttribute("data-adsbygoogle-status")) {
+          try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) {}
+        }
+      });
+    }
+    function renderPublic() {
+      document.getElementById("uiBreakingBadge").textContent = UI.breaking;
+      const nav = document.getElementById("liveNavBar");
+      nav.innerHTML = "";
+      const hb = document.createElement("button");
+      hb.className = "news-nav-btn" + (view.type === "all" ? " active" : "");
+      hb.textContent = UI.home;
+      hb.onclick = () => { view = { type: "all" }; renderPublic(); };
+      nav.appendChild(hb);
+      STATE.categories.forEach((c) => {
+        const b = document.createElement("button");
+        b.className = "news-nav-btn" + (view.type === "cat" && view.value === c ? " active" : "");
+        b.textContent = c;
+        b.onclick = () => { view = { type: "cat", value: c }; renderPublic(); };
+        nav.appendChild(b);
+      });
+      STATE.pages.forEach((p) => {
+        const b = document.createElement("button");
+        b.className = "news-nav-btn" + (view.type === "page" && view.value === p.id ? " active" : "");
+        b.textContent = p.title;
+        b.onclick = () => { view = { type: "page", value: p.id }; renderPublic(); };
+        nav.appendChild(b);
+      });
+      const body = document.getElementById("liveNewsBody");
+      body.innerHTML = "";
+      if (view.type === "art") {
+        const a = STATE.articles.find((x) => x.id === view.value);
+        if (a) {
+          body.innerHTML = '<div class="full-reader"><button class="back-btn" id="bk">← ' + esc(UI.back) + '</button><div><span class="cat-pill">' + esc(a.category) + '</span></div><h2>' + esc(a.title) + '</h2><div class="meta-line">' + esc(a.author) + ' • ' + esc(a.date) + '</div>' + (a.image ? '<img class="full-reader-img" src="' + a.image + '">' : '') + adUnitHtml() + '<div class="full-reader-content">' + a.content + '</div>' + adUnitHtml() + '</div>';
+          document.getElementById("bk").onclick = () => { view = { type: "all" }; renderPublic(); };
+        }
+      } else if (view.type === "page") {
+        const p = STATE.pages.find((x) => x.id === view.value);
+        if (p) {
+          body.innerHTML = '<div class="full-reader"><button class="back-btn" id="bk">← ' + esc(UI.back) + '</button><h2>' + esc(p.title) + '</h2>' + adUnitHtml() + '<div class="full-reader-content" style="white-space:pre-line;">' + esc(p.content) + '</div></div>';
+          document.getElementById("bk").onclick = () => { view = { type: "all" }; renderPublic(); };
+        }
+      } else {
+        const list = view.type === "cat" ? STATE.articles.filter((x) => x.category === view.value) : STATE.articles;
+        if (!list.length) { body.innerHTML = '<p style="text-align:center;padding:40px;">' + esc(UI.empty) + '</p>'; pushAds(); return; }
+        const [lead, ...rest] = list;
+        const hero = document.createElement("div");
+        hero.className = "hero-article" + (lead.image ? "" : " no-img");
+        hero.innerHTML = '<div><span class="cat-pill">' + esc(lead.category) + '</span><h3 class="hero-title">' + esc(lead.title) + '</h3><p class="hero-excerpt">' + esc(lead.excerpt) + '</p><div class="meta-line">' + esc(lead.author) + ' • ' + esc(lead.date) + '</div></div>' + (lead.image ? '<img class="hero-img" src="' + lead.image + '">' : '');
+        hero.onclick = () => { view = { type: "art", value: lead.id }; renderPublic(); };
+        body.appendChild(hero);
+        if (rest.length) {
+          const g = document.createElement("div");
+          g.className = "articles-grid";
+          rest.forEach((a) => {
+            const c = document.createElement("div");
+            c.className = "article-card";
+            c.innerHTML = (a.image ? '<img src="' + a.image + '">' : '') + '<div class="article-card-body"><div><span class="cat-pill">' + esc(a.category) + '</span></div><h4>' + esc(a.title) + '</h4><p>' + esc(a.excerpt) + '</p><div class="meta-line">' + esc(a.author) + ' • ' + esc(a.date) + '</div></div>';
+            c.onclick = () => { view = { type: "art", value: a.id }; renderPublic(); };
+            g.appendChild(c);
+          });
+          body.appendChild(g);
+        }
+      }
+      pushAds();
+    }
+    renderPublic();
+  <\/script>
+</body>
+</html>`;
+
+      const blob = new Blob([standaloneHtml], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    async function buildShareLink() {
+      const compact = {
+        l: state.lang,
+        n: state.paperName,
+        t: state.tagline,
+        b: state.breaking,
+        f: state.fontFamily,
+        s: state.fontSize,
+        c: state.accentColor,
+        m: state.paperMode,
+        cats: state.categories,
+        pgs: state.pages,
+        arts: getApprovedArticles().slice(0, 6).map((a) => ({
+          title: a.title,
+          category: a.category,
+          author: a.author,
+          date: a.date,
+          image: a.image && a.image.startsWith("http") ? a.image : "",
+          excerpt: a.excerpt,
+          content: a.content
+        }))
+      };
+      const token = await encodePayload(compact);
+      const baseOrigin = window.location.protocol.startsWith("http")
+        ? window.location.origin + window.location.pathname
+        : OFFICIAL_DOMAIN;
+      const url = new URL(baseOrigin);
+      url.searchParams.set("news", token);
+      const fullUrl = url.toString();
+      const kb = (fullUrl.length / 1024).toFixed(1);
+
+      document.getElementById("shareLinkBox").value = fullUrl;
+      document.querySelector('[data-tab="tab-identity"]').click();
+
+      const statusEl = document.getElementById("shareStatus");
+      if (fullUrl.length > MAX_SAFE_URL_LEN) {
+        statusEl.className = "status-toast warn";
+        statusEl.textContent = `⚠️ حجم الرابط كبير (${kb} KB) وقد لا يفتحه بعض المتصفحات. قلل عدد المقالات المعتمدة أو استخدم روابط صور خارجية.`;
+      } else {
+        statusEl.className = "status-toast";
+        statusEl.textContent = `✅ تم توليد رابط المقالات المعتمدة (${kb} KB) وجاهز للنشر!`;
+      }
+      return fullUrl;
+    }
+
+    document.getElementById("generateLinkBtn").addEventListener("click", async () => {
+      const link = await buildShareLink();
+      try { await navigator.clipboard.writeText(link); } catch (err) {}
+    });
+
+    document.getElementById("publishNowBtn").addEventListener("click", buildShareLink);
+
+    document.getElementById("nativeShareBtn").addEventListener("click", async () => {
+      const link = document.getElementById("shareLinkBox").value || await buildShareLink();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: state.paperName || "heib12", url: link });
+          return;
+        } catch (err) {}
+      }
+      try { await navigator.clipboard.writeText(link); } catch (err) {}
+      document.getElementById("shareStatus").className = "status-toast";
+      document.getElementById("shareStatus").textContent = "✅ تم نسخ رابط المشاركة.";
+    });
+
+    document.getElementById("copyShareBtn").addEventListener("click", async () => {
+      const input = document.getElementById("shareLinkBox");
+      if (!input.value) return;
+      input.select();
+      try {
+        await navigator.clipboard.writeText(input.value);
+        document.getElementById("shareStatus").className = "status-toast";
+        document.getElementById("shareStatus").textContent = "✅ تم نسخ الرابط.";
+      } catch (err) {
+        document.execCommand("copy");
+      }
+    });
+
+    (async function init() {
+      const params = new URLSearchParams(window.location.search);
+      const newsToken = params.get("news");
+      if (newsToken) {
+        try {
+          const parsed = await decodePayload(newsToken);
+          state.lang = parsed.l || "ar";
+          state.paperName = parsed.n || state.paperName;
+          state.tagline = parsed.t || state.tagline;
+          state.breaking = parsed.b || "";
+          state.fontFamily = parsed.f || state.fontFamily;
+          state.fontSize = parsed.s || 16;
+          state.accentColor = parsed.c || state.accentColor;
+          state.paperMode = parsed.m || "light";
+          if (Array.isArray(parsed.cats)) state.categories = parsed.cats;
+          if (Array.isArray(parsed.pgs)) state.pages = parsed.pgs;
+          if (Array.isArray(parsed.arts)) {
+            state.articles = parsed.arts.map((a, i) => ({ id: "shared-" + i, status: "approved", ...a }));
+          }
+          populateLanguageOptions("", state.lang);
+          document.body.classList.add("reader-mode");
+          renderAll();
+          return;
+        } catch (err) {}
+      }
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+      } catch (err) {}
+      populateLanguageOptions("", state.lang);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
